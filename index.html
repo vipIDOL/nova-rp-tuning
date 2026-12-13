@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Auto Tuning">
 <meta property="og:title" content="Auto Tuning — калькулятор тюнинга NOVA RP">
 <meta property="og:description" content="Соберите тюнинг и увидьте итог сразу: чип-тюнинг, drift mod и внешний вид в одном экране.">
-<meta property="og:image" content="https://vipidol.github.io/nova-rp-tuning/og.png?v=2">
+<meta property="og:image" content="https://vipidol.github.io/nova-rp-tuning/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://vipidol.github.io/nova-rp-tuning/">
@@ -296,8 +296,8 @@ html[data-theme="light"] .tier-opt[data-tier="high"].is-on .t-name{color:#ea580c
 .total{margin:6px 0 16px;font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--total);font-variant-numeric:tabular-nums;transition:color .3s}
 .total.bump{animation:bump .35s ease}
 @keyframes bump{0%{transform:translateY(3px);opacity:.55}100%{transform:none;opacity:1}}
-.pie-row{display:flex;align-items:center;gap:18px;margin:2px 0 6px}
-.pie-wrap{position:relative;width:158px;height:158px;flex:none}
+.pie-row{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0 6px}
+.pie-wrap{position:relative;width:190px;height:190px;flex:none}
 .pie-wrap svg{width:100%;height:100%;display:block;overflow:visible}
 .pie-track{fill:var(--surface-3)}
 .pie-seg{stroke:var(--surface);stroke-width:2;cursor:pointer;transition:transform .25s ease,opacity .25s ease,filter .25s ease}
@@ -305,8 +305,8 @@ html[data-theme="light"] .tier-opt[data-tier="high"].is-on .t-name{color:#ea580c
 .pie-tip{position:absolute;z-index:5;pointer-events:none;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;color:var(--text);box-shadow:var(--shadow);white-space:nowrap}
 .pie-tip b{display:block;font-size:12.5px}
 .pie-tip .tip-price{color:var(--accent);font-weight:800}
-.pie-side{min-width:0}
-.summary .total{text-align:left;margin:4px 0 0;font-size:clamp(27px,2.6vw,34px)}
+.pie-side{text-align:center}
+.summary .total{text-align:center;margin:4px 0 0;font-size:clamp(32px,3vw,40px);white-space:nowrap}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:12px 0 6px}
 .legend span{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--text)}
 .legend i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
