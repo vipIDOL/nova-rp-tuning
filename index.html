@@ -37,7 +37,7 @@
 :root{
   --r-lg:22px; --r-md:14px; --r-sm:10px;
   --wrap:1220px;
-  --c-car:#F0B200; --c-chip:#A8A99A; --c-drift:#C9822F; --c-look:#3F4139;
+  --c-car:#3b82f6; --c-chip:#a855f7; --c-drift:#f97316; --c-look:#ef4444;
   --total:#F5B301;
 }
 html[data-theme="dark"]{
@@ -73,7 +73,7 @@ html[data-theme="light"]{
   --accent-line:rgba(47,91,255,.34);
   --accent-ink:#FFFFFF;
   --good:#0E9F6E;
-  --c-car:#2F5BFF; --c-chip:#7B8CFF; --c-drift:#FF7A2F; --c-look:#BAC3CE;
+  --c-car:#2563eb; --c-chip:#9333ea; --c-drift:#ea580c; --c-look:#dc2626;
   --total:#0D1117;
   --shadow:0 24px 60px -38px rgba(16,24,40,.4), 0 1px 2px rgba(16,24,40,.05);
   --grid:rgba(13,17,23,.028);
@@ -189,6 +189,44 @@ html[data-theme="dark"] .card{background:rgba(14,16,13,.9);backdrop-filter:blur(
 .presets{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
 .presets button{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 11px;transition:.18s}
 .presets button:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-2)}
+.car-search{margin-bottom:18px}
+.car-search-box{position:relative}
+#carSearch{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;font-weight:600;color:var(--text);outline:none;transition:.18s}
+#carSearch:focus{border-color:var(--accent-line);background:var(--surface)}
+.car-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden auto;max-height:340px}
+.car-opt{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;width:100%;padding:8px 10px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--text);font:inherit}
+.car-opt:last-child{border-bottom:0}
+.car-opt:hover,.car-opt.is-hl{background:var(--surface-2)}
+.car-opt img{width:64px;height:38px;object-fit:contain}
+.car-opt-name{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.car-opt-model{display:block;font-size:11px;color:var(--muted)}
+.car-opt-price{font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap;text-align:right}
+.car-opt-price.off{color:var(--dim);font-weight:600}
+.car-opt-empty{padding:12px;font-size:12.5px;color:var(--muted)}
+.car-filters{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.car-filter-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.car-filter-label{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase;margin-right:2px}
+.fchip{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 10px;background:none;cursor:pointer;transition:.18s;font-family:inherit}
+.fchip:hover{color:var(--text);border-color:var(--line-strong)}
+.fchip.is-on{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.car-price-range input{width:104px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;color:var(--text);font:inherit;font-size:12.5px;font-weight:600;outline:none}
+.car-price-range input:focus{border-color:var(--accent-line)}
+.car-count{font-size:11.5px;color:var(--muted)}
+.car-card{margin-top:16px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--surface-2);padding:14px;display:grid;grid-template-columns:190px 1fr;gap:16px}
+.car-card img{width:190px;max-width:100%;height:auto;object-fit:contain;align-self:start}
+.car-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;display:inline}
+.car-model{color:var(--dim);font-size:12px;font-weight:600;margin-left:8px}
+.car-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.badge{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.badge.gold{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.badge{display:inline-flex;align-items:center}
+.class-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-right:6px}
+.fchip{display:inline-flex;align-items:center}
+.car-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;font-size:12px;color:var(--muted)}
+.car-specs b{display:block;font-size:14px;color:var(--text);margin-top:1px}
+.car-card-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)}
+.car-card-foot a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.car-card{grid-template-columns:1fr}.car-specs{grid-template-columns:repeat(2,1fr)}}
 .tier{margin-top:24px}
 .tier-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:9px}
 .tier-note{font-size:10.5px;color:var(--dim)}
@@ -200,6 +238,15 @@ html[data-theme="dark"] .card{background:rgba(14,16,13,.9);backdrop-filter:blur(
 .tier-opt.is-on{border-color:var(--accent-line);background:var(--accent-soft)}
 .tier-opt.is-on .t-name{color:var(--accent)}
 .tier-opt.is-on .t-sub{color:var(--text);opacity:.75}
+.tier-opt[data-tier="low"].is-on{border-color:#3b82f6;background:color-mix(in srgb,#3b82f6 12%, var(--surface-2))}
+.tier-opt[data-tier="low"].is-on .t-name{color:#3b82f6}
+.tier-opt[data-tier="mid"].is-on{border-color:#a855f7;background:color-mix(in srgb,#a855f7 12%, var(--surface-2))}
+.tier-opt[data-tier="mid"].is-on .t-name{color:#a855f7}
+.tier-opt[data-tier="high"].is-on{border-color:#f97316;background:color-mix(in srgb,#f97316 12%, var(--surface-2))}
+.tier-opt[data-tier="high"].is-on .t-name{color:#f97316}
+html[data-theme="light"] .tier-opt[data-tier="low"].is-on .t-name{color:#2563eb}
+html[data-theme="light"] .tier-opt[data-tier="mid"].is-on .t-name{color:#9333ea}
+html[data-theme="light"] .tier-opt[data-tier="high"].is-on .t-name{color:#ea580c}
 
 /* ---------- 02 ---------- */
 .unit{display:grid;grid-template-columns:minmax(120px,1fr) auto 104px;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
@@ -210,13 +257,25 @@ html[data-theme="dark"] .card{background:rgba(14,16,13,.9);backdrop-filter:blur(
 .steps button{width:28px;height:26px;border-radius:7px;font-size:11.5px;font-weight:700;color:var(--muted);transition:.15s}
 .steps button:hover{background:var(--surface-3);color:var(--text)}
 .steps button.is-on{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 12px -6px color-mix(in srgb,var(--accent) 80%, transparent)}
+.unit[data-unit="engine"] .steps button.is-on{background:#3b82f6;color:#fff;box-shadow:0 4px 12px -6px color-mix(in srgb,#3b82f6 80%, transparent)}
+.unit[data-unit="brakes"] .steps button.is-on{background:#a855f7;color:#fff;box-shadow:0 4px 12px -6px color-mix(in srgb,#a855f7 80%, transparent)}
+.unit[data-unit="susp"] .steps button.is-on{background:#f97316;color:#fff;box-shadow:0 4px 12px -6px color-mix(in srgb,#f97316 80%, transparent)}
+.unit[data-unit="trans"] .steps button.is-on{background:#ef4444;color:#fff;box-shadow:0 4px 12px -6px color-mix(in srgb,#ef4444 80%, transparent)}
 .u-price{text-align:right;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
-.drift{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:2px;padding-top:14px}
+.drift{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--surface-2);cursor:pointer;transition:.25s}
+.drift[data-on="true"]{border-color:color-mix(in srgb,var(--c-drift) 55%, transparent);background:color-mix(in srgb,var(--c-drift) 13%, var(--surface-2));box-shadow:0 12px 32px -18px color-mix(in srgb,var(--c-drift) 65%, transparent)}
+.drift-name{font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.drift-note{font-size:12px;color:var(--muted);margin-top:4px}
+.drift[data-on="true"] .drift-note{color:var(--text)}
 .drift-right{display:flex;align-items:center;gap:14px}
-.switch{width:42px;height:24px;border-radius:99px;background:var(--surface-3);border:1px solid var(--line);position:relative;transition:.2s}
-.switch span{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:99px;background:var(--muted);transition:.2s}
-.switch[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
-.switch[aria-pressed="true"] span{left:21px;background:var(--accent-ink)}
+.drift-price{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.015em;color:var(--c-drift);transition:.2s}
+.drift:not([data-on="true"]) .drift-price{color:var(--dim);text-decoration:line-through}
+.drift-state{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--c-drift)}
+.drift:not([data-on="true"]) .drift-state{color:var(--dim)}
+.switch{width:64px;height:34px;border-radius:99px;background:var(--surface-3);border:1px solid var(--line-strong);position:relative;transition:.22s;flex:none}
+.switch span{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--muted);transition:.22s}
+.switch[aria-pressed="true"]{background:var(--c-drift);border-color:var(--c-drift)}
+.switch[aria-pressed="true"] span{left:33px;background:#fff}
 
 /* ---------- 03 ---------- */
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -237,12 +296,20 @@ html[data-theme="dark"] .card{background:rgba(14,16,13,.9);backdrop-filter:blur(
 .total{margin:6px 0 16px;font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--total);font-variant-numeric:tabular-nums;transition:color .3s}
 .total.bump{animation:bump .35s ease}
 @keyframes bump{0%{transform:translateY(3px);opacity:.55}100%{transform:none;opacity:1}}
-.bar{display:flex;gap:2px;height:7px;border-radius:99px;overflow:hidden;background:var(--surface-3)}
-.bar i{display:block;height:100%;border-radius:2px;transition:flex-grow .35s ease}
-.b-car{background:var(--c-car)} .b-chip{background:var(--c-chip)} .b-drift{background:var(--c-drift)} .b-look{background:var(--c-look)}
+.pie-row{display:flex;align-items:center;gap:18px;margin:2px 0 6px}
+.pie-wrap{position:relative;width:158px;height:158px;flex:none}
+.pie-wrap svg{width:100%;height:100%;display:block;overflow:visible}
+.pie-track{fill:var(--surface-3)}
+.pie-seg{stroke:var(--surface);stroke-width:2;cursor:pointer;transition:transform .25s ease,opacity .25s ease,filter .25s ease}
+.pie-seg:hover{filter:brightness(1.12)}
+.pie-tip{position:absolute;z-index:5;pointer-events:none;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;color:var(--text);box-shadow:var(--shadow);white-space:nowrap}
+.pie-tip b{display:block;font-size:12.5px}
+.pie-tip .tip-price{color:var(--accent);font-weight:800}
+.pie-side{min-width:0}
+.summary .total{text-align:left;margin:4px 0 0;font-size:clamp(27px,2.6vw,34px)}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:12px 0 6px}
-.legend span{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
-.legend i{width:6px;height:6px;border-radius:2px;display:block}
+.legend span{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--text)}
+.legend i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
 .d-car{background:var(--c-car)} .d-chip{background:var(--c-chip)} .d-drift{background:var(--c-drift)} .d-look{background:var(--c-look)}
 .rows{margin-top:10px}
 .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
@@ -275,6 +342,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 .social:hover svg{opacity:1}
 .copy{display:block}
 .disclaimer{display:block;margin-top:5px;font-size:10px;line-height:1.45;color:var(--dim);max-width:360px}
+.disclaimer a{color:var(--accent);text-decoration:none}
 
 @media (max-width:980px){
   .grid{grid-template-columns:1fr}
@@ -379,6 +447,57 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 
       <section class="card">
         <div class="card-head"><span class="num">01</span><h2>Автомобиль</h2><span class="hint">база расчёта</span></div>
+        <div class="car-search">
+          <label class="field-label" for="carSearch">Найти автомобиль в каталоге</label>
+          <div class="car-search-box">
+            <input id="carSearch" type="search" placeholder="Начните вводить: Benefactor, kamacho, newera…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="carResults" aria-autocomplete="list" aria-label="Поиск автомобиля в каталоге">
+            <div id="carResults" class="car-results" role="listbox" hidden></div>
+          </div>
+          <div class="car-filters" id="carFilters">
+            <div class="car-filter-row" data-group="type">
+              <span class="car-filter-label">Тип</span>
+              <button type="button" class="fchip is-on" data-type="">Весь</button>
+              <button type="button" class="fchip" data-type="car">Легковые</button>
+              <button type="button" class="fchip" data-type="moto">Мототехника</button>
+              <button type="button" class="fchip" data-type="truck">Грузовые</button>
+              <button type="button" class="fchip" data-type="air">Воздушные</button>
+              <button type="button" class="fchip" data-type="water">Водные</button>
+              <button type="button" class="fchip" data-type="bicycle">Велосипеды</button>
+            </div>
+            <div class="car-filter-row" data-group="class">
+              <span class="car-filter-label">Класс</span>
+              <button type="button" class="fchip is-on" data-class="">Весь</button>
+              <button type="button" class="fchip" data-class="medium"><i class="class-dot" style="background:#3b82f6"></i>Средний</button>
+              <button type="button" class="fchip" data-class="premium"><i class="class-dot" style="background:#a855f7"></i>Премиум</button>
+              <button type="button" class="fchip" data-class="sport"><i class="class-dot" style="background:#f97316"></i>Спорткар</button>
+              <button type="button" class="fchip" data-class="hyper"><i class="class-dot" style="background:#ef4444"></i>Гиперкар</button>
+            </div>
+            <div class="car-filter-row car-price-range">
+              <span class="car-filter-label">Цена, $</span>
+              <input id="carPriceFrom" inputmode="numeric" placeholder="от" aria-label="Цена от, долларов">
+              <span aria-hidden="true">—</span>
+              <input id="carPriceTo" inputmode="numeric" placeholder="до" aria-label="Цена до, долларов">
+            </div>
+            <div class="car-filter-row" id="carToggles">
+              <span class="car-filter-label">Ещё</span>
+              <button type="button" class="fchip" data-toggle="showroom">В автосалоне</button>
+              <button type="button" class="fchip" data-toggle="rent">С арендой</button>
+              <button type="button" class="fchip" data-toggle="trunk">С багажником</button>
+              <button type="button" class="fchip" data-toggle="electro">Электро</button>
+              <button type="button" class="fchip" data-toggle="ut">Уникальный тюнинг</button>
+            </div>
+            <p class="car-count" id="carCount"></p>
+          </div>
+          <div class="car-card" id="carCard" hidden>
+            <img id="carImg" alt="" loading="lazy">
+            <div>
+              <div><h3 id="carName"></h3><span class="car-model" id="carModel"></span></div>
+              <div class="car-badges" id="carBadges"></div>
+              <div class="car-specs" id="carSpecs"></div>
+              <div class="car-card-foot"><span id="carPriceNote"></span><a id="carWikiLink" href="#" target="_blank" rel="noopener">Открыть на wiki ↗</a></div>
+            </div>
+          </div>
+        </div>
         <label class="field">
           <span class="field-label">Гос-цена авто</span>
           <span class="field-box"><span class="cur">$</span><input id="price" value="1 000 000" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Гос-цена авто"></span>
@@ -398,13 +517,14 @@ footer{border-top:1px solid var(--line);margin-top:8px}
       <section class="card">
         <div class="card-head"><span class="num">02</span><h2>Чип-тюнинг</h2><span class="hint">4 узла · по уровням</span></div>
         <div id="units"></div>
-        <div class="drift">
+        <div class="drift" id="driftBox" data-on="true">
           <div>
-            <div class="u-name">Drift mod</div>
-            <div class="u-note">фиксированные 50% от гос-цены</div>
+            <div class="drift-name">Drift mod</div>
+            <div class="drift-note" id="driftNote">Добавлено в смету</div>
           </div>
           <div class="drift-right">
-            <span class="u-price" id="driftPrice">$500 000</span>
+            <span class="drift-price" id="driftPrice">$500 000</span>
+            <span class="drift-state" id="driftState">ВКЛ</span>
             <button class="switch" id="driftSw" aria-pressed="true" aria-label="Drift mod"><span></span></button>
           </div>
         </div>
@@ -420,10 +540,21 @@ footer{border-top:1px solid var(--line);margin-top:8px}
     <aside class="side-col">
       <section class="card summary">
         <div class="card-head"><span class="num">04</span><h2>Смета</h2></div>
-        <div class="sum-cap">Итого за авто и тюнинг</div>
-        <div class="total" id="total">$3 220 000</div>
-        <div class="bar" id="bar">
-          <i class="b-car"></i><i class="b-chip"></i><i class="b-drift"></i><i class="b-look"></i>
+        <div class="pie-row">
+          <div class="pie-wrap" id="pieWrap" role="img" aria-label="Структура сметы по компонентам">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="pie-track" cx="60" cy="60" r="54"></circle>
+              <path class="pie-seg" id="segCar" style="fill:var(--c-car)"></path>
+              <path class="pie-seg" id="segChip" style="fill:var(--c-chip)"></path>
+              <path class="pie-seg" id="segDrift" style="fill:var(--c-drift)"></path>
+              <path class="pie-seg" id="segLook" style="fill:var(--c-look)"></path>
+            </svg>
+            <div class="pie-tip" id="pieTip" hidden></div>
+          </div>
+          <div class="pie-side">
+            <div class="sum-cap">Итого за авто и тюнинг</div>
+            <div class="total" id="total">$3 220 000</div>
+          </div>
         </div>
         <div class="legend">
           <span><i class="d-car"></i>Авто</span>
@@ -437,17 +568,17 @@ footer{border-top:1px solid var(--line);margin-top:8px}
           <div class="row"><span>Drift mod</span><b id="rDrift">$500 000</b></div>
           <div class="row"><span>Внешний вид</span><b id="rLook">$300 000</b></div>
         </div>
-        <div class="save"><span>Скидка мастерской <b id="rDisc">50%</b></span><b id="rSave">−$1 720 000</b></div>
+        <div class="save"><span>Скидка мастерской</span><b id="rSave">−$1 720 000</b></div>
         <div class="btns">
           <button class="btn-primary" id="copyBtn">Скопировать смету</button>
           <button class="btn-ghost" id="resetBtn">Сбросить</button>
         </div>
-        <p class="fine">Скидка действует на чип-тюнинг и внешний вид. Drift mod всегда 50% от гос-цены.</p>
+        <p class="fine">Скидка действует на чип-тюнинг и внешний вид. Drift mod считается от гос-цены авто отдельно.</p>
       </section>
 
       <div class="hint-card">
-        <b>Как читать скидку</b>
-        <p>«Низкая» цена продуктов — минус 50%, «средняя» — минус 25%, «высокая» — без скидки. Цены уровней считаются от гос-цены авто.</p>
+        <b>Подойдите к бизнесу, нажмите «E» — в характеристиках будет указана скидка.</b>
+        <p>Выберите тариф калькулятора по величине скидки: наибольшей соответствует «Низкая», средней — «Средняя», отсутствию скидки — «Высокая».</p>
       </div>
     </aside>
   </div>
@@ -456,7 +587,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 <footer>
   <div class="wrap foot-in">
     <span class="copy">© <span id="year">2026</span> AID Cerber
-      <small class="disclaimer">Неофициальный калькулятор. Не связан с администрацией NOVA RP.</small>
+      <small class="disclaimer">Неофициальный проект игрока AID Cerber: не является командой NOVA RP и не связан с NOVAFORGE GAMES и администрацией проекта. Каталог автомобилей, цены и характеристики — из открытой вики NOVA RP (<a href="https://wiki.nova-rp.com/" target="_blank" rel="noopener">WIKI NOVARP</a>), данные актуальны на <span id="catalogUpdated">13.12.2026</span> и могут отличаться в игре. Калькулятор не запрашивает логин и пароль NOVA ID. Grand Theft Auto и все товарные знаки принадлежат их владельцам.</small>
     </span>
     <nav class="socials" aria-label="Наши сообщества">
       <a class="social" href="https://discord.gg/4PCKGqrUQm" target="_blank" rel="noopener" aria-label="Наш Discord">
@@ -475,6 +606,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
   </div>
 </footer>
 
+<script src="vehicles-data.js"></script>
 <script>
 const UNITS = [
   {key:'engine', name:'Двигатель', steps:[0.2,0.4,0.6,0.8]},
@@ -497,8 +629,8 @@ const LOOKS = [
   {key:'glow',      name:'Подсветка',     pct:.13}
 ];
 const TIERS = [
-  {key:'low',  name:'Низкая',  sub:'скидка 50%', disc:.5},
-  {key:'mid',  name:'Средняя', sub:'скидка 25%', disc:.25},
+  {key:'low',  name:'Низкая',  sub:'максимальная скидка', disc:.5},
+  {key:'mid',  name:'Средняя', sub:'скидка меньше', disc:.25},
   {key:'high', name:'Высокая', sub:'без скидки', disc:0}
 ];
 
@@ -593,6 +725,11 @@ function render(){
 
   document.getElementById('driftPrice').textContent = money(r.p*.5);
   document.getElementById('driftSw').setAttribute('aria-pressed', state.drift ? 'true':'false');
+  document.getElementById('driftBox').dataset.on = state.drift ? 'true' : 'false';
+  document.getElementById('driftState').textContent = state.drift ? 'ВКЛ' : 'ВЫКЛ';
+  document.getElementById('driftNote').textContent = state.drift
+    ? `Добавлено в смету: +${money(r.p * .5)}`
+    : `Выключено — в смете нет +${money(r.p * .5)}`;
 
   document.querySelectorAll('.look').forEach(b=>{
     const l = LOOKS.find(x=>x.key===b.dataset.look);
@@ -602,7 +739,6 @@ function render(){
     b.querySelector('[data-price]').textContent = money(l.pct*r.p*k);
   });
 
-  document.getElementById('rDisc').textContent = Math.round(d*100)+'%';
   document.getElementById('total').textContent = money(r.total);
   document.getElementById('rCar').textContent = money(r.p);
   document.getElementById('rChip').textContent = money(r.chipCost);
@@ -611,13 +747,78 @@ function render(){
   document.getElementById('rSave').textContent = '−' + money(r.save).replace('$','$');
   document.getElementById('looksHint').textContent = `12 позиций · выбрано ${state.looks.size}`;
 
-  const bar = document.getElementById('bar');
   const parts = [r.p, r.chipCost, r.driftCost, r.lookCost];
-  [...bar.children].forEach((seg,i)=>{ seg.style.flex = Math.max(parts[i],0.0001); seg.style.opacity = parts[i] ? 1 : .15; });
+  const partTotal = parts.reduce((a,b)=>a+b,0);
+  const segIds = ['segCar','segChip','segDrift','segLook'];
+  const PCX = 60, PCY = 60, PR = 54;
+  const polar = deg => { const rad = (deg - 90) * Math.PI / 180; return [PCX + PR * Math.cos(rad), PCY + PR * Math.sin(rad)]; };
+  let acc = 0;
+  parts.forEach((val, i) => {
+    const frac = partTotal > 0 ? val / partTotal : 0;
+    const seg = document.getElementById(segIds[i]);
+    if(frac <= 0){
+      seg.setAttribute('d', '');
+    } else if(frac >= 0.999){
+      seg.setAttribute('d', `M ${PCX - PR} ${PCY} a ${PR} ${PR} 0 1 0 ${2 * PR} 0 a ${PR} ${PR} 0 1 0 ${-2 * PR} 0`);
+    } else {
+      const [x1, y1] = polar(acc * 360);
+      const [x2, y2] = polar((acc + frac) * 360);
+      seg.setAttribute('d', `M ${PCX} ${PCY} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${PR} ${PR} 0 ${frac > 0.5 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`);
+    }
+    seg.dataset.start = acc;
+    seg.dataset.frac = frac;
+    acc += frac;
+  });
 
   const t = document.getElementById('total');
   t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump');
 }
+
+/* ---------- пирог сметы: подсказка и подсветка сектора ---------- */
+(function initPieHover(){
+  const wrap = document.getElementById('pieWrap');
+  const tip = document.getElementById('pieTip');
+  if(!wrap || !tip) return;
+  const names = ['Автомобиль','Чип-тюнинг','Drift mod','Внешний вид'];
+  const segs = ['segCar','segChip','segDrift','segLook'].map(id => document.getElementById(id));
+  function moveTip(e){
+    const rect = wrap.getBoundingClientRect();
+    tip.hidden = false;
+    let left = e.clientX - rect.left + 14;
+    let top = e.clientY - rect.top + 14;
+    left = Math.min(left, Math.max(rect.width - tip.offsetWidth - 4, 4));
+    top = Math.min(top, Math.max(rect.height - tip.offsetHeight - 4, 4));
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function highlight(i){
+    segs.forEach((seg, idx) => {
+      if(idx === i){
+        const start = Number(seg.dataset.start || 0), frac = Number(seg.dataset.frac || 0);
+        const mid = (start + frac / 2) * 360 * Math.PI / 180 - Math.PI / 2;
+        seg.style.transform = `translate(${(5 * Math.cos(mid)).toFixed(2)}px, ${(5 * Math.sin(mid)).toFixed(2)}px)`;
+        seg.style.opacity = '1';
+      } else {
+        seg.style.transform = '';
+        seg.style.opacity = '.3';
+      }
+    });
+  }
+  function resetPie(){ tip.hidden = true; segs.forEach(s => { s.style.transform = ''; s.style.opacity = ''; }); }
+  segs.forEach((seg, i) => {
+    const show = e => {
+      const r = calc();
+      const parts = [r.p, r.chipCost, r.driftCost, r.lookCost];
+      tip.innerHTML = `<b>${names[i]}</b><span class="tip-price">${money(parts[i])}</span>`;
+      highlight(i);
+      moveTip(e);
+    };
+    seg.addEventListener('mouseenter', show);
+    seg.addEventListener('mousemove', moveTip);
+    seg.addEventListener('mouseleave', resetPie);
+    seg.addEventListener('click', show);
+  });
+})();
 
 function setPrice(v){
   state.price = Math.min(999999999, Math.max(0, v));
@@ -643,17 +844,201 @@ document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('clic
   priceBaseline = null;
   if(v !== state.price){ setPrice(v); render(); trackUsage(); }
 }));
+/* ---------- поиск автомобиля по каталогу wiki (vehicles-data.js) ---------- */
+const CAR_TYPE_LABELS = {car:'Легковой', moto:'Мототехника', truck:'Грузовой', air:'Воздушный', water:'Водный', bicycle:'Велосипед'};
+const CAR_CLASS_LABELS = {medium:'Средний класс', premium:'Премиум', sport:'Спорткар', hyper:'Гиперкар'};
+const CAR_CLASS_COLORS = {medium:'#3b82f6', premium:'#a855f7', sport:'#f97316', hyper:'#ef4444'}; // значения с wiki.nova-rp.com
+const carCatalogData = window.NOVA_VEHICLE_CATALOG || null;
+const carVehicles = (carCatalogData && Array.isArray(carCatalogData.vehicles)) ? carCatalogData.vehicles : null;
+let selectedCar = null;
+let carOptions = [];
+let carHighlight = -1;
+const carFilters = {type:'', cls:'', showroom:false, rent:false, trunk:false, electro:false, ut:false, min:0, max:0};
+const carSearchEl = document.getElementById('carSearch');
+const carResultsEl = document.getElementById('carResults');
+const carCountEl = document.getElementById('carCount');
+
+function escHtml(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function effPrice(v){ const p = (v.in_showroom && v.showroom_price) ? v.showroom_price : v.price; return p > 0 ? p : 0; }
+function carFiltersActive(){ return !!(carFilters.type || carFilters.cls || carFilters.min || carFilters.max || carFilters.showroom || carFilters.rent || carFilters.trunk || carFilters.electro || carFilters.ut); }
+function matchCarFilters(v){
+  if(carFilters.type && v.type !== carFilters.type) return false;
+  if(carFilters.cls && v.class !== carFilters.cls) return false;
+  if(carFilters.showroom && !v.in_showroom) return false;
+  if(carFilters.rent && !(v.sharing_price > 0)) return false;
+  if(carFilters.trunk && !(v.truck_size > 0)) return false;
+  if(carFilters.electro && !v.is_electro) return false;
+  if(carFilters.ut && !v.ut) return false;
+  if(carFilters.min || carFilters.max){
+    const p = effPrice(v);
+    if(!p) return false;
+    if(carFilters.min && p < carFilters.min) return false;
+    if(carFilters.max && p > carFilters.max) return false;
+  }
+  return true;
+}
+function carRank(v, q){
+  const name = (v.name || '').toLowerCase(), model = (v.model || '').toLowerCase(), real = (v.real_name || '').toLowerCase();
+  if(name.startsWith(q)) return 0;
+  if(name.includes(q)) return 1;
+  if(model.startsWith(q)) return 2;
+  if(model.includes(q)) return 3;
+  if(real.includes(q)) return 4;
+  return 5;
+}
+function computeCarMatches(){
+  if(!carVehicles) return [];
+  const q = carSearchEl.value.trim().toLowerCase();
+  const query = q.length >= 2 ? q : '';
+  return carVehicles
+    .filter(v => matchCarFilters(v) && (!query || `${v.name || ''} ${v.model || ''} ${v.real_name || ''}`.toLowerCase().includes(query)))
+    .sort((a, b) => query ? (carRank(a, query) - carRank(b, query) || String(a.name).localeCompare(String(b.name), 'ru')) : String(a.name).localeCompare(String(b.name), 'ru'));
+}
+function updateCarCount(matches){
+  const q = carSearchEl.value.trim();
+  if(q.length >= 2 || carFiltersActive()){
+    carCountEl.textContent = `Найдено: ${matches.length} машин${matches.length > 10 ? ' · показаны первые 10' : ''}`;
+  } else if(carVehicles){
+    carCountEl.textContent = `${carVehicles.length} машин в каталоге — начните вводить название или включите фильтр.`;
+  } else {
+    carCountEl.textContent = '';
+  }
+}
+function hideCarResults(){ carResultsEl.hidden = true; carSearchEl.setAttribute('aria-expanded', 'false'); carHighlight = -1; }
+function renderCarResults(){
+  const q = carSearchEl.value.trim();
+  if(!carVehicles || (q.length < 2 && !carFiltersActive())){ hideCarResults(); return; }
+  const matches = computeCarMatches();
+  carOptions = matches.slice(0, 10);
+  carHighlight = -1;
+  if(!carOptions.length){
+    carResultsEl.innerHTML = '<div class="car-opt-empty">Ничего не нашлось — измените запрос или сбросьте фильтры.</div>';
+  } else {
+    carResultsEl.innerHTML = carOptions.map(v => {
+      const p = effPrice(v);
+      return `<button type="button" class="car-opt" role="option" data-id="${v.id}">
+        <img src="${escHtml(v.image || '')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <span><span class="car-opt-name">${escHtml(v.name || v.model)}</span><span class="car-opt-model">${v.class && CAR_CLASS_COLORS[v.class] ? `<i class="class-dot" style="background:${CAR_CLASS_COLORS[v.class]}"></i>` : ''}${escHtml(v.model || '')}${v.in_showroom ? ' · в автосалоне' : ''}</span></span>
+        <span class="car-opt-price${p ? '' : ' off'}">${p ? money(p) : 'Не продаётся'}</span>
+      </button>`;
+    }).join('');
+  }
+  carResultsEl.hidden = false;
+  carSearchEl.setAttribute('aria-expanded', 'true');
+  updateCarCount(matches);
+}
+function setCarHighlight(i){
+  const opts = [...carResultsEl.querySelectorAll('.car-opt')];
+  if(!opts.length) return;
+  carHighlight = ((i % opts.length) + opts.length) % opts.length;
+  opts.forEach((el, idx) => el.classList.toggle('is-hl', idx === carHighlight));
+  opts[carHighlight].scrollIntoView({block:'nearest'});
+}
+function renderCarCard(v){
+  const card = document.getElementById('carCard');
+  const img = document.getElementById('carImg');
+  img.style.visibility = '';
+  img.src = v.image || '';
+  img.alt = v.name || v.model || '';
+  document.getElementById('carName').textContent = v.name || v.model || '';
+  document.getElementById('carModel').textContent = v.model || '';
+  const badges = [];
+  if(v.class && CAR_CLASS_LABELS[v.class]) badges.push(`<span class="badge"><i class="class-dot" style="background:${CAR_CLASS_COLORS[v.class] || 'transparent'}"></i>${CAR_CLASS_LABELS[v.class]}</span>`);
+  if(v.type && CAR_TYPE_LABELS[v.type]) badges.push(CAR_TYPE_LABELS[v.type]);
+  if(v.in_showroom) badges.push('<span class="badge gold">В автосалоне</span>');
+  if(v.is_electro) badges.push('Электро');
+  if(v.ut) badges.push('Уникальный тюнинг');
+  if(v.source === 'custom') badges.push('Кастомная модель');
+  document.getElementById('carBadges').innerHTML = badges.map(b => b.startsWith('<') ? b : `<span class="badge">${escHtml(b)}</span>`).join('');
+  const specs = [];
+  const p = effPrice(v);
+  specs.push(['Цена', p ? money(p) : 'не указана']);
+  if(v.sharing_price > 0) specs.push(['Аренда', money(v.sharing_price)]);
+  if(v.tank_size) specs.push(['Бак', `${v.tank_size} л`]);
+  if(v.consumption !== undefined && v.consumption !== null && v.consumption !== '') specs.push(['Расход', Array.isArray(v.consumption) ? v.consumption.join(' / ') : v.consumption]);
+  if(v.truck_size) specs.push(['Багажник', `${v.truck_size} сл.`]);
+  if(v.weight_limit) specs.push(['Грузоподъёмность', `${v.weight_limit} кг`]);
+  document.getElementById('carSpecs').innerHTML = specs.map(([k, val]) => `<span>${k}<b>${escHtml(val)}</b></span>`).join('');
+  document.getElementById('carPriceNote').textContent = p
+    ? (v.in_showroom ? 'Цена подставлена из автосалона — можно поправить вручную ниже' : 'Цена из каталога — можно поправить вручную ниже')
+    : 'Цена не указана в каталоге — введите вручную ниже';
+  document.getElementById('carWikiLink').href = `https://wiki.nova-rp.com/vehicles/${v.id}`;
+  card.hidden = false;
+}
+function selectCar(v){
+  selectedCar = v;
+  carSearchEl.value = v.name || v.model || '';
+  hideCarResults();
+  renderCarCard(v);
+  const p = effPrice(v);
+  priceBaseline = null;
+  if(p && p !== state.price){ setPrice(p); render(); trackUsage(); }
+}
+if(carVehicles){
+  const catDateEl = document.getElementById('catalogUpdated');
+  if(catDateEl && carCatalogData.generated) catDateEl.textContent = String(carCatalogData.generated).split('-').reverse().join('.');
+  updateCarCount([]);
+  carSearchEl.addEventListener('input', renderCarResults);
+  carSearchEl.addEventListener('focus', renderCarResults);
+  carSearchEl.addEventListener('keydown', e => {
+    if(carResultsEl.hidden) return;
+    if(e.key === 'ArrowDown'){ e.preventDefault(); setCarHighlight(carHighlight + 1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); setCarHighlight(carHighlight - 1); }
+    else if(e.key === 'Enter' && carHighlight >= 0 && carOptions[carHighlight]){ e.preventDefault(); selectCar(carOptions[carHighlight]); }
+    else if(e.key === 'Escape'){ hideCarResults(); }
+  });
+  carResultsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.car-opt');
+    if(!btn) return;
+    const v = carOptions.find(x => String(x.id) === btn.dataset.id);
+    if(v) selectCar(v);
+  });
+  document.addEventListener('click', e => { if(!e.target.closest('.car-search')) hideCarResults(); });
+  document.querySelectorAll('#carFilters [data-group]').forEach(row => {
+    row.addEventListener('click', e => {
+      const b = e.target.closest('.fchip');
+      if(!b) return;
+      row.querySelectorAll('.fchip').forEach(x => x.classList.toggle('is-on', x === b));
+      if(row.dataset.group === 'type') carFilters.type = b.dataset.type || '';
+      else carFilters.cls = b.dataset.class || '';
+      if(!carResultsEl.hidden) renderCarResults(); else updateCarCount(computeCarMatches());
+    });
+  });
+  document.getElementById('carToggles').addEventListener('click', e => {
+    const b = e.target.closest('.fchip');
+    if(!b) return;
+    b.classList.toggle('is-on');
+    carFilters[b.dataset.toggle] = b.classList.contains('is-on');
+    if(!carResultsEl.hidden) renderCarResults(); else updateCarCount(computeCarMatches());
+  });
+  [['carPriceFrom', 'min'], ['carPriceTo', 'max']].forEach(([id, key]) => {
+    document.getElementById(id).addEventListener('input', e => {
+      carFilters[key] = Number(e.target.value.replace(/\D/g, '') || 0);
+      if(!carResultsEl.hidden) renderCarResults(); else updateCarCount(computeCarMatches());
+    });
+  });
+} else {
+  carSearchEl.disabled = true;
+  carSearchEl.placeholder = 'Каталог недоступен — введите цену вручную ниже';
+  document.getElementById('carFilters').style.display = 'none';
+}
+
 document.getElementById('driftSw').addEventListener('click',()=>{ state.drift = !state.drift; render(); });
+document.getElementById('driftBox').addEventListener('click', e => { if(e.target.closest('#driftSw')) return; state.drift = !state.drift; render(); });
 document.getElementById('resetBtn').addEventListener('click',()=>{
   state.price = DEFAULT.price; state.tier = DEFAULT.tier;
   state.levels = {...DEFAULT.levels}; state.drift = DEFAULT.drift;
   state.looks = new Set(DEFAULT.looks);
   priceBaseline = null;
+  selectedCar = null;
+  carSearchEl.value = '';
+  document.getElementById('carCard').hidden = true;
+  hideCarResults();
   setPrice(DEFAULT.price); render();
 });
 document.getElementById('copyBtn').addEventListener('click', async e=>{
   const r = calc();
-  const text = `NOVA RP · калькулятор тюнинга AID Cerber\nАвто: ${money(r.p)}\nЧип-тюнинг: ${money(r.chipCost)}\nDrift mod: ${money(r.driftCost)}\nВнешний вид: ${money(r.lookCost)}\nИтого: ${money(r.total)} (скидка ${Math.round(r.d*100)}%)`;
+  const text = `NOVA RP · калькулятор тюнинга AID Cerber\nАвто: ${selectedCar ? selectedCar.name + ' (' + selectedCar.model + ') — ' : ''}${money(r.p)}\nЧип-тюнинг: ${money(r.chipCost)}\nDrift mod: ${money(r.driftCost)}\nВнешний вид: ${money(r.lookCost)}\nИтого: ${money(r.total)} (скидка ${money(r.save)})`;
   try{ await navigator.clipboard.writeText(text); }catch(_){ }
   const btn = e.currentTarget; const old = btn.textContent;
   btn.textContent = 'Скопировано'; setTimeout(()=>btn.textContent=old, 1200);
