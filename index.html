@@ -896,15 +896,17 @@ function computeCarMatches(){
 }
 function updateCarCount(matches){
   const q = carSearchEl.value.trim();
+  const carWord = n => plural(n, ['машина','машины','машин']);
   if(q.length >= 2 || carFiltersActive()){
-    carCountEl.textContent = `Найдено: ${matches.length} машин${matches.length > 10 ? ' · показаны первые 10' : ''}`;
+    const tail = matches.length > 10 && !carResultsEl.hidden ? ' · показаны первые 10' : '';
+    carCountEl.textContent = `Найдено: ${matches.length} ${carWord(matches.length)}${tail}`;
   } else if(carVehicles){
-    carCountEl.textContent = `${carVehicles.length} машин в каталоге — начните вводить название или включите фильтр.`;
+    carCountEl.textContent = `${carVehicles.length} ${carWord(carVehicles.length)} в каталоге — начните вводить название или включите фильтр.`;
   } else {
     carCountEl.textContent = '';
   }
 }
-function hideCarResults(){ carResultsEl.hidden = true; carSearchEl.setAttribute('aria-expanded', 'false'); carHighlight = -1; }
+function hideCarResults(){ carResultsEl.hidden = true; carSearchEl.setAttribute('aria-expanded', 'false'); carHighlight = -1; if(carVehicles) updateCarCount(computeCarMatches()); }
 function renderCarResults(){
   const q = carSearchEl.value.trim();
   if(!carVehicles || (q.length < 2 && !carFiltersActive())){ hideCarResults(); return; }
